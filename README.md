@@ -1,15 +1,82 @@
-# What is this?
+# Carrier Integration & Shipment Workflow Backend System
 
-The github.dev web-based editor is a lightweight editing experience that runs entirely in your browser. You can navigate files and source code repositories from GitHub, and make and commit code changes.
+A Java Spring Boot backend project that simulates transportation carrier integration, shipment creation, carrier selection, shipping label generation, electronic manifest creation, and invoice validation.
 
-There are two ways to go directly to a VS Code environment in your browser and start coding:
+## Tech Stack
 
-* Press the . key on any repository or pull request.
-* Swap `.com` with `.dev` in the URL. For example, this repo https://github.com/github/dev becomes http://github.dev/github/dev
+- Java 17
+- Spring Boot
+- Spring Data JPA
+- MySQL / H2
+- REST APIs
+- OOP
+- Exception Handling
+- Logging
+- Swagger/OpenAPI
 
-Preview the gif below to get a quick demo of github.dev in action.
+## Main Features
 
-![github dev](https://user-images.githubusercontent.com/856858/130119109-4769f2d7-9027-4bc4-a38c-10f297499e8f.gif)
+- Create shipments
+- Select the best carrier based on destination, cost, speed, and shipment type
+- Generate shipping labels with tracking numbers
+- Create carrier manifests
+- Validate carrier invoices against expected shipment cost
+- Update shipment status
+- Handle operational exceptions cleanly
 
-# Why?
-It’s a quick way to edit and navigate code. It's especially useful if you want to edit multiple files at a time or take advantage of all the powerful code editing features of Visual Studio Code when making a quick change. For more information, see our [documentation](https://github.co/codespaces-editor-help).
+## Run Locally
+
+```bash
+mvn spring-boot:run
+```
+
+The project runs using H2 by default.
+
+Swagger UI:
+
+```text
+http://localhost:8080/swagger-ui/index.html
+```
+
+H2 Console:
+
+```text
+http://localhost:8080/h2-console
+```
+
+JDBC URL:
+
+```text
+jdbc:h2:mem:carrierdb
+```
+
+## Sample Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/shipments` | Create shipment |
+| GET | `/api/shipments/{id}` | Get shipment by ID |
+| GET | `/api/shipments` | Get all shipments |
+| POST | `/api/carriers/select/{shipmentId}` | Select best carrier |
+| POST | `/api/labels/generate/{shipmentId}` | Generate shipping label |
+| POST | `/api/manifests/create` | Create manifest |
+| POST | `/api/invoices/validate` | Validate invoice |
+| PUT | `/api/shipments/{id}/status` | Update shipment status |
+
+## Example Create Shipment Request
+
+```json
+{
+  "customerName": "Hutchinson Martin",
+  "originCity": "Hyderabad",
+  "destinationCity": "Bangalore",
+  "packageWeight": 2.5,
+  "shipmentType": "STANDARD",
+  "deliverySpeed": "TWO_DAY"
+}
+```
+
+## Resume Line
+
+Carrier Integration & Shipment Workflow Backend System | Java, Spring Boot, MySQL, REST APIs  
+Built a logistics backend system simulating shipment creation, carrier selection, shipping label generation, electronic manifest creation, and invoice validation. Designed REST APIs, applied OOP principles, used relational data storage, implemented carrier-selection logic based on cost/serviceability/speed, and added logging/error handling for debugging and operational support.
